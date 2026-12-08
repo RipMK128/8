@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MythicPowers Codex</title>
+<meta name="claude:search" content="A player guide for the MythicPowers Minecraft plugin on one dark page whose power cards look like Minecraft item tooltips. Visitors try the Awakening roll on a ladder of the six rarities with their real chances, learn the casting keys and kill unlocks, search and filter all 20 powers, see the Reverse Card recipe and copy the commands. Also called a power codex, wiki or bestiary.">
+<meta name="description" content="Every MythicPowers power, ability, keybind, unlock and roll chance on one page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* VOICE   a game guide for the players of one Minecraft server: atmospheric, but easy to read and complete
+   IDEA    the plugin's own Minecraft menus: every power is an item, and its card is that item's tooltip
+   PICTURE the Awakening ladder: the six rarities as rungs with their real chances as bars; Awaken sends a soul up it
+   COLOUR  night ground, light ink; the six rarity colours do the work and violet #b98cff marks what you can press
+   TYPE    Pixelify Sans (blocky, like Minecraft's own letters) for titles and names, Inter for text, JetBrains Mono for keys
+   LAYOUT  laptop: nav, title with the roll buttons beside it, ladder and rolled tooltip side by side; phone: title, buttons, ladder, tooltip */
+:root{color-scheme:dark;--bg:#0d0b13;--band:#110e18;--panel:#17131f;--panel2:#201b2c;--line:#2d2741;--ink:#efeaf8;--muted:#b6aecb;--dim:#8f87a8;--brand:#b98cff;--ok:#5fe08a;--common:#b8b8b8;--rare:#4fa3ff;--epic:#b45cff;--legendary:#ffb020;--mythic:#ff2e5b;--secret:#c25cff;--px:"Pixelify Sans","Segoe UI",system-ui,sans-serif;--sans:Inter,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--brand)}
+button{font:inherit}
+b{font-weight:600}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto;display:grid;gap:24px}
+.scroll{overflow-x:auto}
+
+/* navigation */
+.nav{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:20}}
+.brand{font:700 20px/1 var(--px);color:var(--ink);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:2px;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--muted);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.links a:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+@media(max-width:700px){.nav{flex-wrap:wrap;gap:4px}.links{margin-left:-12px;width:calc(100% + 12px)}}
+
+/* the Awakening */
+.hero{background:var(--band);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+h1{font:700 clamp(36px,5vw,52px)/1.05 var(--px);letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:17px;max-width:62ch;margin-top:12px}
+.actions{display:grid;gap:10px;justify-items:end}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--brand)}
+.btn:focus-visible,.chip:focus-visible,.copy:focus-visible,.search:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn.go{background:var(--brand);border-color:var(--brand);color:#160b26;min-width:9em}
+.btn.go:hover{background:#cba8ff}
+.btn:disabled{opacity:.55;cursor:default}
+.tally{color:var(--dim);font-size:14px;text-align:right;max-width:30em}
+@media(max-width:760px){.top{grid-template-columns:1fr}.actions{justify-items:start}.tally{text-align:left}}
+.stage{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:stretch}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.ladder{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 20px 12px 56px}
+.ladder::before{content:"";position:absolute;left:27px;top:34px;bottom:34px;width:2px;background:linear-gradient(to top,var(--common),var(--rare),var(--epic),var(--legendary),var(--mythic),var(--secret));opacity:.5}
+.rung{position:relative;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.4em;gap:2px 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.rung:last-of-type{border-bottom:0}
+.rung::before{content:"";position:absolute;left:-36px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
+.rung.lit::before{background:var(--c);box-shadow:0 0 14px var(--c)}
+.rname{font-weight:600;color:var(--muted);white-space:nowrap;transition:color .3s}
+.rung.lit .rname{color:var(--c)}
+.stars{color:var(--c);font-size:11px;margin-right:6px;letter-spacing:1px}
+.track{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;min-width:4px;background:var(--c);border-radius:6px}
+.pct{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rsub{grid-column:1/3;color:var(--dim);font-size:13px}
+.rhits{grid-column:3;text-align:right;color:var(--dim);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.soul{position:absolute;left:20px;top:0;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(244,238,255,.18),0 0 20px 6px rgba(185,140,255,.65);transition:top .38s cubic-bezier(.3,1.4,.5,1);z-index:2}
+.rung.tease::before{animation:tease .3s ease-in-out 3}
+@keyframes tease{50%{background:var(--c);box-shadow:0 0 18px var(--c)}}
+@media(max-width:520px){.ladder{padding-left:48px;padding-right:14px}.ladder::before{left:23px}.rung::before{left:-32px}.soul{left:16px}.rung{grid-template-columns:minmax(0,1fr) auto}.rname{order:1}.pct{order:2}.track{order:3;grid-column:1/-1;margin-block:4px}.rsub{order:4;grid-column:1}.rhits{order:5;grid-column:2}}
+
+/* tooltips: the rolled power and every card in the codex */
+.tip{--c:var(--brand);--r:var(--brand);background:#120d1b;border:2px solid #050308;border-radius:6px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--r) 70%,#1c1129);padding:20px;display:grid;gap:12px;align-content:start}
+.result{transition:opacity .25s}
+.result.climbing{opacity:.4}
+.res-label{color:var(--dim);font-size:14px}
+.thead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.sigil{width:52px;height:52px;display:grid;place-items:center;font-size:26px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel2));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:10px}
+.tname{font:700 28px/1.05 var(--px);color:var(--c)}
+.rar{color:var(--r);font-weight:600;font-size:14px}
+.rar span{color:var(--dim);font-weight:500;margin-left:10px;white-space:nowrap}
+.lore{color:var(--muted);font-style:italic;font-size:15px}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.tlist li.ult b{color:var(--c)}
+.passive{background:var(--panel2);border-radius:8px;padding:10px 12px;color:var(--muted);font-size:15px}
+.passive b{color:var(--c)}
+.more{font-weight:600}
+
+/* keys */
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 10px;font:700 14px var(--mono);color:var(--ink);background:linear-gradient(#2a2440,#1d1929);border:1px solid #3b3358;border-bottom-width:4px;border-radius:8px;white-space:nowrap}
+.key.sm{min-width:24px;height:26px;padding:0 6px;font-size:12px;border-radius:6px;border-bottom-width:3px}
+.plus{color:var(--dim);font:700 13px var(--mono)}
+.combo{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+
+/* sections */
+.alt{background:var(--band);border-block:1px solid var(--line)}
+.head{display:grid;gap:8px;max-width:72ch}
+h2{font:700 clamp(28px,3.4vw,40px)/1.05 var(--px)}
+.head p{color:var(--muted);font-size:17px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;align-content:start}
+.panel h3{font-size:18px;font-weight:700}
+.panel p,.panel li{color:var(--muted);font-size:15px}
+.panel ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.panel b{color:var(--ink)}
+.slot{color:var(--dim);font-size:14px;font-weight:600}
+.lock{font-size:14px;color:var(--legendary);font-weight:600}
+.lock.open{color:var(--ok)}
+code{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--panel2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px}
+.legend span{color:var(--muted);font-size:15px}
+.hud{font:700 16px var(--mono);background:rgba(0,0,0,.6);border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-self:start;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+.hud .orb{width:18px;height:18px;border-radius:4px;background:radial-gradient(circle at 35% 35%,#d6a8ff,#7a2cff 55%,#14002b)}
+.hud .ready{color:#c9a2ff}
+.hud .tick{color:var(--ok)}
+.hud .cd{color:#9a9a9a}
+.hud .cd b{color:#ff5555}
+.hud .locked{color:#666}
+.kills{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kills li{background:var(--panel);padding:20px;display:grid;gap:6px;border-right:1px solid var(--line)}
+.kills li:last-child{border-right:0}
+.kills b{font:700 44px/1 var(--px);color:var(--ink)}
+.kills small{color:var(--dim);font-size:14px;margin-left:6px;font-family:var(--sans);font-weight:500}
+.kills p{color:var(--muted)}
+@media(max-width:760px){.kills{grid-template-columns:1fr}.kills li{border-right:0;border-bottom:1px solid var(--line)}.kills li:last-child{border-bottom:0}}
+
+/* codex */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.filters{top:59px}}
+.chip{--c:var(--brand);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#130a1d}
+.search{flex:1 1 220px;max-width:320px;margin-left:auto;min-height:44px;font:16px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.count{color:var(--dim);font-size:14px;white-space:nowrap}
+@media(max-width:760px){.search{margin-left:0;max-width:none}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card.five{grid-column:1/-1}
+.abs{display:grid;gap:10px}
+.card.five .abs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card.five .ab.ult{grid-column:1/-1}
+@media(max-width:900px){.card.five .abs{grid-template-columns:1fr}}
+.ab{background:color-mix(in srgb,var(--panel2) 70%,transparent);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.ab.ult{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 7%,transparent)}
+.ab-top{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.ab h4{font-size:16px;font-weight:700}
+.ab.ult h4{color:var(--c)}
+.type{color:var(--dim);font-size:13px}
+.ab p{color:var(--muted);font-size:15px}
+.ab .how{color:var(--dim);font-size:14px}
+.how b{color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.stats li{font:500 13px var(--mono);background:var(--panel2);border-radius:6px;padding:3px 8px;overflow-wrap:anywhere}
+.stats .cd,.stats .lk{white-space:nowrap}
+.stats .dmg{color:#ff8a98}
+.stats .cd{color:#8fd3ff}
+.stats .fx{color:var(--c)}
+.stats .lk{color:var(--legendary)}
+.card.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:inset 0 0 0 2px var(--r),0 0 0 8px color-mix(in srgb,var(--r) 45%,transparent)}100%{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--r) 70%,#1c1129),0 0 0 0 transparent}}
+.empty{color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+.names{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0 28px}
+.names li{display:flex;justify-content:space-between;gap:12px;color:var(--dim);border-bottom:1px solid var(--line);padding:7px 0}
+.names b{color:var(--ink)}
+
+/* Reverse Card: the crafting grid drawn like inventory slots, then the card it makes */
+.recipe{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.craft{display:grid;grid-template-columns:repeat(3,52px);gap:4px;padding:8px;background:#0f0d16;border:1px solid var(--line);border-radius:10px}
+.cell{width:52px;height:52px;display:grid;place-items:center;background:var(--panel2);border:1px solid #332c4a;border-top-color:#0c0a12;border-left-color:#0c0a12;border-radius:6px}
+.cell svg{width:36px;height:36px}
+.cell.star svg{filter:drop-shadow(0 0 6px rgba(255,246,200,.75))}
+.arrow{font:700 26px var(--mono);color:var(--dim)}
+.made{display:grid;justify-items:center;gap:8px}
+.made svg{width:74px;height:96px;filter:drop-shadow(0 0 14px rgba(232,32,42,.55))}
+.made span{font-size:14px;font-weight:600;color:#ff5a62;white-space:nowrap}
+@media(max-width:420px){.recipe{flex-direction:column;align-items:flex-start}.arrow{transform:rotate(90deg)}}
+
+/* commands */
+.cmds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media(max-width:760px){.cmds{grid-template-columns:1fr}}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmd code{background:none;padding:0;color:var(--brand);font-size:15px}
+.cmd span{grid-column:1;color:var(--muted);font-size:15px}
+.copy{grid-column:2;grid-row:1/3;min-height:40px;min-width:5.5em;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--brand)}
+footer{padding:32px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+footer .in{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.soul,.result,.rname{transition:none}.card.flash,.rung.tease::before{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#awakening">MythicPowers</a>
+  <nav class="links scroll" aria-label="Sections">
+    <a href="#awakening">Awakening</a>
+    <a href="#controls">Controls</a>
+    <a href="#unlocks">Unlocks</a>
+    <a href="#powers">Powers</a>
+    <a href="#reverse-card">Reverse Card</a>
+    <a href="#commands">Commands</a>
+  </nav>
+</header>
+
+<main>
+<section class="band hero" id="awakening">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h1>The MythicPowers Codex</h1>
+        <p class="lede">Every player on Strike SMP gets one of 20 powers the first time they join. In the Awakening your soul climbs a ladder of rarities, and how high it gets decides which powers you can land on. Try it with the real chances, then learn your keys and every ability below.</p>
+      </div>
+      <div class="actions">
+        <div class="btns">
+          <button class="btn go" id="roll" type="button">Awaken</button>
+          <button class="btn" id="roll100" type="button">Roll 100 times</button>
+        </div>
+        <p class="tally" id="tally" aria-live="polite">Press Awaken to roll with the plugin's real chances.</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="ladder" id="ladder" role="list" aria-label="The rarities and their chance on every roll"></div>
+      <article class="tip result" id="result" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="controls">
+  <div class="in">
+    <div class="head">
+      <h2>Casting abilities</h2>
+      <p>Every ability uses your <b>Swap Item With Offhand</b> key (F) while you hold <b>Sneak</b> (Shift). Without Shift, F swaps items between your hands like normal Minecraft, so a shield, a totem or a second weapon still goes in your offhand. You don't need to hold anything special.</p>
+    </div>
+    <div class="g3">
+      <div class="panel">
+        <p class="slot">Ability 1</p>
+        <span class="combo"><span class="key">Shift</span><span class="plus">+</span><span class="key">F</span></span>
+        <h3>Hold Shift, press F once</h3>
+        <p>It fires about a third of a second later. That short wait is how the game tells it apart from a double-tap.</p>
+        <p class="lock open">Unlocked from the start</p>
+      </div>
+      <div class="panel">
+        <p class="slot">Ability 2</p>
+        <span class="combo"><span class="key">Shift</span><span class="plus">+</span><span class="key">F</span><span class="key">F</span></span>
+        <h3>Hold Shift, double-tap F</h3>
+        <p>Keep Shift held and tap F twice quickly, within 0.3 seconds. If you're too slow, you get ability 1 instead.</p>
+        <p class="lock">Unlocks at 5 player kills</p>
+      </div>
+      <div class="panel">
+        <p class="slot">Ultimate</p>
+        <span class="combo"><span class="key">Shift</span><span class="plus">+</span><span class="key">F</span><span class="key">F</span><span class="key">F</span></span>
+        <h3>Hold Shift, triple-tap F</h3>
+        <p>Keep Shift held and tap F three times quickly, each tap within 0.3 seconds of the one before.</p>
+        <p class="lock">Unlocks at 20 player kills</p>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="panel">
+        <h3>Erebus has 5 abilities, so it taps up to 5 times</h3>
+        <p>Same keys: hold Shift and tap F as many times as the ability's number, each tap within 0.3 seconds of the one before.</p>
+        <div class="legend">
+          <span class="combo"><span class="key sm">Shift</span><span class="plus">+</span><span class="key sm">F</span> ability 1</span>
+          <span class="combo"><span class="key sm">Shift</span><span class="plus">+</span><span class="key sm">F</span><span class="key sm">F</span> ability 2</span>
+          <span class="combo"><span class="key sm">Shift</span><span class="plus">+</span><span class="key sm">F</span><span class="key sm">F</span><span class="key sm">F</span> ability 3</span>
+          <span class="combo"><span class="key sm">Shift</span><span class="plus">+</span><span class="key sm">F</span><span class="key sm">F</span><span class="key sm">F</span><span class="key sm">F</span> ability 4</span>
+          <span class="combo"><span class="key sm">Shift</span><span class="plus">+</span><span class="key sm">F</span><span class="key sm">F</span><span class="key sm">F</span><span class="key sm">F</span><span class="key sm">F</span> ultimate</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Pick your own keys with /power keybinds</h3>
+        <p>Those are the keys everyone starts with. Type <code>/power keybinds</code> to see the key for each of your abilities. Click one, click <b>Press a key</b> and press the key you want, or pick one of 52 from the list: F or Shift + F (1 to 3 taps), Shift + 1-9, Shift + the mouse wheel, Shift + Q, Shift + left or right click (once or twice), Shift + Jump or Sprint, 2 or 3 taps of Shift, holding Shift for a second, Shift + a double-tap of W, A, S or D, a double-tap of A, S or D, a double-tap of Jump or Sprint, Sprint (Ctrl) + F, Q, a click, 1-9 or the mouse wheel, or no key. Your keys stay when you log out.</p>
+        <p>Want a key like <code>R</code>? Minecraft only tells a server about keys that have a control on them, so first put one on R in Options, Controls, Key Binds (for example Swap Item With Offhand), then press R in Press a key.</p>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="panel">
+        <h3>The bar above your hotbar</h3>
+        <div class="hud" aria-label="Example of the bar above the hotbar">
+          <span class="orb" aria-hidden="true"></span>
+          <span><span class="ready">⇧F</span><span class="tick">✔</span></span>
+          <span class="cd">⇧F²<b>4.2s</b></span>
+          <span class="locked">⇧F³⛓3/20</span>
+        </div>
+        <ul>
+          <li><b>⇧F, ⇧F², ⇧F³</b>: Shift + one, two or three taps of F. It shows your own keys, so if you moved Swap Offhand to G or Sneak to Ctrl, you see G and Ctrl here, in <code>/powers</code> and in chat.</li>
+          <li><b>✔</b> ready, a red number is the cooldown left, <b>⛓3/20</b> is locked (kills so far / kills needed), <b>⛔</b> means you're silenced.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Good to know</h3>
+        <ul>
+          <li>Most abilities go <b>where you look</b>, so aim with your crosshair.</li>
+          <li>Playing with friends? <code>/power trust &lt;name&gt;</code> keeps your abilities off them: no damage, effects or knockback. They have to trust you back to keep theirs off you.</li>
+          <li>If an ability needs a target and nobody is there, it says No target in sight and <b>doesn't use your cooldown</b>.</li>
+          <li>Ability damage <b>ignores armor and Protection</b>, so full Protection IV netherite still takes the hit.</li>
+          <li>A hit does 3❤ (Common) up to 5❤ (Erebus), 1❤ more for an ultimate, and <b>one cast never takes more than 7❤</b> from a player, so it takes two abilities to kill someone at full health.</li>
+          <li>At low health you get a warning and a burst of speed to escape. If someone <b>silences</b> you (Cipher, Grimoire, Erebus or Starfall), you can't cast for 3 seconds.</li>
+          <li>Mods and macros can use <code>/power cast 1</code>, <code>2</code> or <code>3</code> instead of keys.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="unlocks">
+  <div class="in">
+    <div class="head">
+      <h2>Kills unlock the stronger abilities</h2>
+      <p>Only player kills count, not mobs. Killing the same player again only counts once every 5 minutes, so you can't farm a friend. Your kills stay with you when your power is rerolled.</p>
+    </div>
+    <ol class="kills">
+      <li><span><b>0</b><small>kills</small></span><p>Ability 1 and your passive work right away.</p></li>
+      <li><span><b>5</b><small>kills</small></span><p>Ability 2 unlocks, and ABILITY UNLOCKED flashes on your screen.</p></li>
+      <li><span><b>20</b><small>kills</small></span><p>Your ultimate unlocks, with a pillar of light into the sky every time you cast it.</p></li>
+    </ol>
+    <div class="g2">
+      <p class="panel">Erebus has its own numbers: ability 2 at <b>5</b>, ability 3 at <b>10</b>, ability 4 at <b>15</b> and the ultimate at <b>25</b> player kills.</p>
+      <p class="panel">Some servers reset your kills when you die. Then your abilities lock again until you get the kills back, and the chat tells you how many you lost. The server owner chooses these numbers and whether that happens.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="powers">
+  <div class="in">
+    <div class="head">
+      <h2>All 20 powers</h2>
+      <p>Every number is the plugin's default; your server can change them. ❤ is a heart of damage, and abilities that hit every 0.5s keep hitting for as long as enemies stay inside. No two powers of the same rarity share an ability type, so each one plays differently.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter powers">
+      <span id="chips" class="btns"></span>
+      <input class="search" id="search" type="search" placeholder="Search a power, ability or old name" aria-label="Search powers and abilities">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty" hidden>No power matches that search.</p>
+    <details>
+      <summary>Looking for an old power name?</summary>
+      <p>Every power got a new name in version 1.26. Searching an old name finds the new one too.</p>
+      <ul class="names" id="names"></ul>
+    </details>
+  </div>
+</section>
+
+<section class="band alt" id="reverse-card">
+  <div class="in">
+    <div class="head">
+      <h2>Reroll with a Reverse Card</h2>
+      <p>Not happy with your power? Craft a Reverse Card and right-click it to roll again. You always get a different power, and you keep your player kills.</p>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="rc-ingot" viewBox="0 0 32 32">
+          <path d="M5 19 L13 11 H29 L21 19 Z" fill="#6b6064"/>
+          <path d="M5 19 H21 V25 H5 Z" fill="#3f3739"/>
+          <path d="M21 19 L29 11 V17 L21 25 Z" fill="#2b2426"/>
+          <path d="M8.5 17.5 L14 12.5 H22" stroke="#9a8f94" stroke-width="1.2" fill="none" opacity="0.7"/>
+        </symbol>
+        <symbol id="rc-star" viewBox="0 0 32 32">
+          <path d="M16 2 L18.6 13.4 L30 16 L18.6 18.6 L16 30 L13.4 18.6 L2 16 L13.4 13.4 Z" fill="#ffffff"/>
+          <path d="M16 7 L17.4 14.6 L25 16 L17.4 17.4 L16 25 L14.6 17.4 L7 16 L14.6 14.6 Z" fill="#fff3b8" transform="rotate(45 16 16)"/>
+          <circle cx="16" cy="16" r="3.2" fill="#fffbe6"/>
+        </symbol>
+        <linearGradient id="rc-glint" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0.38" stop-color="#e6ccff" stop-opacity="0"/>
+          <stop offset="0.5" stop-color="#e6ccff" stop-opacity="0.4"/>
+          <stop offset="0.62" stop-color="#e6ccff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="g2">
+      <div class="panel">
+        <h3>The recipe</h3>
+        <div class="recipe" role="img" aria-label="Crafting recipe: 8 netherite ingots around 1 nether star make a Reverse Card">
+          <div class="craft" aria-hidden="true">
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+            <span class="cell star"><svg><use href="#rc-star"/></svg></span>
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+            <span class="cell"><svg><use href="#rc-ingot"/></svg></span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="made" aria-hidden="true">
+            <svg viewBox="0 0 74 96">
+              <rect x="2" y="2" width="70" height="92" rx="9" fill="#e8202a" stroke="#7a0d12" stroke-width="3"/>
+              <rect x="9" y="9" width="56" height="78" rx="6" fill="none" stroke="#ff8a8f" stroke-opacity="0.5" stroke-width="1.5"/>
+              <g fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round">
+                <path d="M22.9 42.9 A15 15 0 0 1 51.1 42.9"/>
+                <path d="M51.1 53.1 A15 15 0 0 1 22.9 53.1"/>
+              </g>
+              <path d="M53.2 48.5 L55.3 39.8 L45.9 43.2 Z" fill="#ffd23f"/>
+              <path d="M20.9 47.5 L28.1 52.8 L18.7 56.2 Z" fill="#ffd23f"/>
+              <rect x="2" y="2" width="70" height="92" rx="9" fill="url(#rc-glint)"/>
+            </svg>
+            <span>Reverse Card</span>
+          </div>
+        </div>
+        <p><b>8 netherite ingots</b> around <b>1 nether star</b> (the star the Wither drops), in a crafting table. It's already in your recipe book, and <code>/power recipe</code> shows it in game.</p>
+      </div>
+      <div class="panel">
+        <h3>How it works</h3>
+        <ul>
+          <li><b>Right-click</b> the card. REVERSE! flashes on your screen and a new Awakening begins.</li>
+          <li>You get a <b>new random power</b> with the same chances as your first roll, never the one you have now.</li>
+          <li>Your <b>player kills are kept</b>, so your new power's abilities unlock with the kills you already have.</li>
+          <li>The card is <b>used up</b>: one card, one reroll.</li>
+          <li>It only works in worlds where powers are on. If your server turned crafting off, only admins can hand out cards.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="commands">
+  <div class="in">
+    <div class="head">
+      <h2>Commands</h2>
+      <p>Type these in chat. The Copy button puts one on your clipboard.</p>
+    </div>
+    <div class="cmds" id="cmds"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>MythicPowers 1.28.0 for Paper 1.21.11</span>
+    <span>Type <code>/powers</code> in game to open your power menu.</span>
+  </div>
+</footer>
+
+<script>
+{
+// ---------------------------------------------------------------- rarities and their real chances
+// The plugin rolls ??? first with its own straight chance (rarity-weights.SECRET, 1%); the other rarities share the
+// rest by weight, and the weight counts once per power, so a rarity with more powers comes up more often.
+const RAR = [
+  { id: "Common", stars: 1, color: "var(--common)", w: 40 },
+  { id: "Rare", stars: 2, color: "var(--rare)", w: 28 },
+  { id: "Epic", stars: 3, color: "var(--epic)", w: 18 },
+  { id: "Legendary", stars: 4, color: "var(--legendary)", w: 9 },
+  { id: "Mythic", stars: 5, color: "var(--mythic)", w: 4 },
+  { id: "???", stars: 6, color: "var(--secret)", chance: 1 }
+];
+const EFFECT = {
+  SLOW: "Slowness", ROOT: "Rooted in place", BLIND: "Blindness", DARKNESS: "Darkness", WITHER: "Withering",
+  POISON: "Poison", BURN: "Sets on fire", FREEZE: "Frostbite (slows)", LEVITATE: "Levitation", WEAKNESS: "Weakness",
+  NAUSEA: "Nausea", KNOCKUP: "Launches up", PULL: "Pulls toward you", LIFESTEAL: "Heals you 40% of damage",
+  GLOW: "Reveals (glowing)", SILENCE: "Silences powers 3s", RANDOM: "Random curse"
+};
+const TYPE = {
+  BEAM: "Beam", ORB: "Projectile", NOVA: "Shockwave", DASH: "Dash", BLINK: "Teleport", SINGULARITY: "Vortex",
+  RAIN: "Barrage", CHAIN: "Chain", PRISON: "Prison", ERUPTION: "Eruption", AURA: "Aura", MARK: "Mark",
+  CATACLYSM: "Cataclysm", WAVE: "Wave", REWIND: "Time warp", OBLIVION: "Black hole", JUDGEMENT: "Storm judgement",
+  BOOMERANG: "Boomerang", TRAP: "Trap", WALL: "Wall", TETHER: "Tether", TOTEM: "Totem", LEAP: "Leap",
+  RAY: "Ray", DECOY: "Decoy", CORONA: "Black sun", CONE: "Cone", TORNADO: "Tornado"
+};
+const K_F = '<span class="key sm">F</span>';
+const K_SF = '<span class="key sm">Shift</span><span class="plus">+</span><span class="key sm">F</span>';
+// controls.layout: shift (the default): hold Shift and tap F as many times as the ability's number
+const KEYS3 = [K_SF, K_SF + K_F, K_SF + K_F + K_F];
+const KEYS5 = [K_SF, K_SF + K_F, K_SF + K_F + K_F, K_SF + K_F + K_F + K_F, K_SF + K_F + K_F + K_F + K_F];
+const SLOT3 = ["Ability 1", "Ability 2", "Ultimate"];
+const SLOT5 = ["Ability 1", "Ability 2", "Ability 3", "Ability 4", "Ultimate"];
+const LOCK3 = ["", "Unlocks at 5 kills", "Unlocks at 20 kills"];
+const LOCK5 = ["", "Unlocks at 5 kills", "Unlocks at 10 kills", "Unlocks at 15 kills", "Unlocks at 25 kills"];
+
+// ---------------------------------------------------------------- the plugin's default numbers (PowerManager works them out the same way)
+// One ordinary hit does its rarity's hit (Erebus half a heart more, an ultimate 1 more); one cast never takes more than
+// 7 hearts from a player. A boomerang or wall does 60% per touch, several missiles or waves share 130%, abilities that
+// keep hitting spread 120% (ultimates 160%) over their hits, never under half a heart. A final blast is half a hit.
+// Cooldowns are twice the base number, at least 12 seconds, and 2 to 3 minutes for an ultimate.
+const HIT = { "???": 4.5, Mythic: 4.2, Legendary: 3.9, Epic: 3.6, Rare: 3.3, Common: 3.0 };
+const FINALE = new Set(["SINGULARITY", "CATACLYSM", "TETHER", "OBLIVION", "JUDGEMENT", "CORONA"]);
+const round1 = x => Math.round(x * 10) / 10;
+const hearts = x => x <= 0 ? 0 : Math.max(0.1, round1(x));
+const h = x => { const v = hearts(x); return (Number.isInteger(v) ? v : v.toFixed(1)) + "❤"; };
+const s = t => { const x = t / 20; return (Number.isInteger(x) ? x : x.toFixed(1)) + "s"; };
+const hitOf = (p, ult) => HIT[p.rarity] + (p.name === "Erebus" ? 0.5 : 0) + (ult ? 1 : 0);
+function hitsPerCast(a) {
+  const dur = Math.max(1, a.dur);
+  let n = 1;
+  switch (a.type) {
+    case "SINGULARITY": case "PRISON": case "AURA": case "TETHER": case "TOTEM": case "TORNADO": n = dur / 10.0; break;
+    case "RAY": n = dur / 5.0; break;
+    case "RAIN": n = 0.42 * dur / 3.0; break;
+    case "CATACLYSM": n = 0.55 * dur / 4.0; break;
+    case "OBLIVION": n = 3.5 * dur / 20.0; break;
+    case "JUDGEMENT": n = 4.3 * dur / 20.0; break;
+    case "CORONA": n = 4.0 * dur / 20.0; break;
+  }
+  return Math.max(1, n);
+}
+function damageOf(a, r, ult) {
+  const count = Math.max(1, a.dur);
+  let d = r;
+  switch (a.type) {
+    case "BOOMERANG": case "WALL": d = 0.6 * r; break;
+    case "ORB": case "WAVE": d = count <= 1 ? r : 1.3 * r / count; break;
+    case "SINGULARITY": case "PRISON": case "AURA": case "TETHER": case "TOTEM": case "TORNADO":
+    case "RAY": case "RAIN": case "CATACLYSM": case "OBLIVION": case "JUDGEMENT": case "CORONA":
+      d = (ult ? 1.6 : 1.2) * r / hitsPerCast(a); break;
+  }
+  return hearts(Math.max(0.5, d));
+}
+const cooldownOf = (a, ult) => { const twice = Math.round(a.cd * 2.0); return ult ? Math.max(120, twice) : Math.max(12, twice); };
+function damageText(a) {
+  const d = a.dmgH, f = a.finH;
+  switch (a.type) {
+    case "BEAM": return `${h(d)} to everything in the line`;
+    case "ORB": return a.dur > 1 ? `${h(d)} per missile × ${a.dur}` : `${h(d)} explosion`;
+    case "NOVA": return `${h(d)} to everyone around you`;
+    case "DASH": return `${h(d)} to everyone you pass`;
+    case "BLINK": return `${h(d)} where you land`;
+    case "SINGULARITY": return `${h(d)} every 0.5s, ${h(f)} collapse`;
+    case "RAIN": return `${h(d)} per impact`;
+    case "CHAIN": return `${h(d)} to each, jumps to ${a.dur} enemies`;
+    case "PRISON": return `${h(d)} every 0.5s`;
+    case "ERUPTION": return a.dur > 1 ? `${h(d)} per pillar, ${a.dur} lines` : `${h(d)} per pillar`;
+    case "AURA": return `${h(d)} every 0.5s`;
+    case "MARK": return `${h(d)} when it detonates`;
+    case "CATACLYSM": return `${h(d)} per strike, ${h(f)} finale`;
+    case "WAVE": return a.dur > 1 ? `${h(d)} per wave × ${a.dur}` : `${h(d)} per hit`;
+    case "REWIND": return `${h(d)} to enemies you leave behind`;
+    case "OBLIVION": return `${h(d)} every 0.5s and per lightning bolt, then two blasts of ${h(f)}`;
+    case "JUDGEMENT": return `${h(d)} per strike, ${h(d)} to everyone inside every 0.6s, ${h(d)} per meteor, ${h(f)} final blast`;
+    case "BOOMERANG": return `${h(d)} on the way out, ${h(d)} on the way back`;
+    case "TRAP": return `${h(d)} when it springs`;
+    case "WALL": return `${h(d)} every 0.5s while touching it`;
+    case "TETHER": return `${h(d)} every 0.5s, ${h(f)} when it snaps`;
+    case "TOTEM": return `${h(d)} per bolt, every 0.5s`;
+    case "LEAP": return `${h(d)} where you land`;
+    case "RAY": return `${h(d)} every 0.25s`;
+    case "DECOY": return `${h(d)} when it explodes`;
+    case "CORONA": return `${h(d)} per flare, ${h(d)} pulse every second, ${h(f)} supernova`;
+    case "CONE": return `${h(d)} to everyone in the cone`;
+    case "TORNADO": return `${h(d)} every 0.5s while inside it`;
+  }
+  return h(d);
+}
+function howText(a) {
+  switch (a.type) {
+    case "BEAM": return "Fires instantly <b>where you look</b>. Line up enemies to pierce them all.";
+    case "ORB": return "Shoots <b>where you look</b> and curves toward nearby enemies.";
+    case "NOVA": return "Hits <b>everyone around you</b>, so get close first.";
+    case "DASH": return "Dashes <b>the way you look</b>. Fly through enemies.";
+    case "BLINK": return "Teleports you <b>where you look</b>, then explodes.";
+    case "SINGULARITY": return `Placed <b>where you look</b>. Lasts ${s(a.dur)} and pulls everyone in.`;
+    case "RAIN": return `Targets <b>where you look</b>, raining down for ${s(a.dur)}.`;
+    case "CHAIN": return "<b>Aim at an enemy</b>. It needs a target.";
+    case "PRISON": return a.radius >= 2.5 ? `Aim at the ground. Traps <b>everyone inside</b> for ${s(a.dur)}.` : `<b>Aim at an enemy</b>. Holds them for ${s(a.dur)}.`;
+    case "ERUPTION": return "Rips along the ground <b>in front of you</b>.";
+    case "AURA": return `Surrounds <b>you</b> for ${s(a.dur)}. Stay close to enemies.`;
+    case "MARK": return `Marks up to ${a.five ? 8 : 5} enemies <b>in front of you</b>. They blow up after ${s(a.dur)}.`;
+    case "CATACLYSM": return `You float up. Strikes rain <b>around where you stood</b> for ${s(a.dur)}.`;
+    case "WAVE": return "Rolls <b>forward</b> along the ground.";
+    case "REWIND": return `Sends you back <b>${s(a.dur)}</b> and gives back the health you had then.`;
+    case "OBLIVION": return `You rise up and a <b>black hole opens in the sky</b> above you for ${s(a.dur)}. Everyone within ${a.radius * 1.8} blocks is dragged in, then it collapses.`;
+    case "JUDGEMENT": return `You rise into a storm under a black hole and a black sun. Lightning strikes down <b>around where you stood</b> for ${s(a.dur)}, three waves of meteors fall on <b>every enemy player within ${a.range} blocks</b>, then the two suns collide.`;
+    case "BOOMERANG": return "Thrown <b>where you look</b>. It flies out, then comes back to you, hitting everything both ways.";
+    case "TRAP": return `Placed <b>where you look</b>. It hides for ${s(a.dur)} and springs when an enemy steps close.`;
+    case "WALL": return `Rises <b>${a.range} blocks in front of you</b> for ${s(a.dur)}. Enemies who touch it are thrown back, and arrows bounce off it.`;
+    case "TETHER": return `<b>Aim at an enemy</b>. Links you for ${s(a.dur)}. If they run, the link drags them back.`;
+    case "TOTEM": return `Placed <b>where you look</b>. For ${s(a.dur)} it shoots ${a.ult ? "the 3 closest enemies" : "the closest enemy"} within ${a.radius} blocks.`;
+    case "LEAP": return "Jumps <b>toward where you look</b> and slams down. You take no fall damage.";
+    case "RAY": return `Pours out <b>where you look</b> for ${s(a.dur)}. It follows your aim, so keep it on them.`;
+    case "DECOY": return `You turn <b>invisible</b>. Your double walks on and explodes after ${s(a.dur)}, or sooner if an enemy touches it.`;
+    case "CORONA": return `You rise up and a <b>black sun</b> hangs over you for ${s(a.dur)}. Its flares sweep the ground and its pulses throw everyone back, then it explodes.`;
+    case "CONE": return `Hits everyone <b>in a cone in front of you</b> at once, up to ${a.range} blocks away. Walls block it.`;
+    case "TORNADO": return `Starts in front of you and travels <b>${a.range} blocks the way you look</b> over ${s(a.dur)}, dragging enemies in.`;
+  }
+  return "";
+}
+
+// ---------------------------------------------------------------- the 20 powers, as the plugin has them (1.28.0)
+const P = (name, old, rarity, glyph, color, lore, passive, abilities) => ({ name, old, rarity, glyph, color, lore, passive, abilities });
+const A = (name, type, cd, dmg, radius, range, dur, status, desc) => ({ name, type, cd, dmg, radius, range, dur, status, desc });
+const POWERS = [
+  P("Erebus", "Void", "???", "◈", "#b77dff", "The primordial dark, the hungry nothing that was here before the stars. The only power of the ??? rarity and the strongest power there is: five abilities that hit harder than any other, ten times the effects of a normal power, and an ultimate that tears a black hole open over the battlefield.",
+    ["Primordial", "The void walks with you: permanent Speed II, Strength I, Resistance I and Fire Resistance, and you never take fall damage."], [
+    A("Spear of Nothing", "BEAM", 4, 9, 2.0, 40, 0, "SLOW", "Tear a triple lance of pure nothingness through space, piercing every foe in its path and leaving a wound in reality behind."),
+    A("Starless Step", "BLINK", 5, 9, 5.5, 28, 0, "BLIND", "Step through a rift in reality. A black hole swallows the spot you leave and another one detonates where you arrive."),
+    A("Hungering Shards", "ORB", 7, 5, 4, 40, 8, "DARKNESS", "Release eight hunting fragments of the void that seek out enemies and burst into tiny black holes."),
+    A("Unbeing", "MARK", 10, 12, 0, 32, 30, "SILENCE", "Brand up to eight enemies. A moment later the void tears them out of existence and silences their powers."),
+    A("Devourer of Stars", "OBLIVION", 70, 2.5, 15, 0, 140, "SLOW", "Rise above the battlefield and open a black hole in the sky, circled by three smaller ones. It drags everything in, void lightning tears the ground apart, then it collapses in a cataclysmic explosion.")]),
+  P("Starfall", "StrikeDown", "Mythic", "⚡", "#ffd21f", "When the heavens fall, they fall on your enemies. The abyss and the black sun, bound together by the storm: a black hole and a black sun in one ultimate, and meteors that fall on every enemy within 100 blocks.",
+    ["Skyborn", "Permanent Speed II, Fire Resistance and Strength I, and you never take fall damage."], [
+    A("Skybrand", "MARK", 6, 7, 0, 30, 30, "SLOW", "Brand up to five enemies in front of you with lightning. A moment later the storm strikes each of them down and slows them."),
+    A("Meteor Mace", "CONE", 7, 6.5, 4.5, 9, 0, "SILENCE", "Swing the mace of heaven in a wide arc. A cone of lightning smashes everyone in front of you and silences their powers."),
+    A("Heavenfall", "JUDGEMENT", 80, 3.5, 13, 100, 120, "SLOW", "Rise into the storm as a black hole and a black sun circle each other in the sky. Lightning strikes down everything around you, meteors fall on every enemy within 100 blocks, then the two collide in one colossal blast.")]),
+  P("Umbra", "Eclipse", "Mythic", "◉", "#ff9a3c", "When the moon devours the sun, the shadow it casts is the umbra. Born where the light dies: the corona's fire in every blow, and an ultimate that hangs a burning black sun over the battlefield.",
+    ["Solar Fury", "The corona burns in your blows: permanent Strength I."], [
+    A("Burning Gaze", "RAY", 7, 1.6, 1.8, 36, 30, "BURN", "Pour a ray of corona fire out of your hands for 1.5 seconds. It follows your aim, pierces every foe in its path and sets them ablaze."),
+    A("Moon's Maw", "SINGULARITY", 13, 2, 5.5, 24, 60, "BLIND", "Hang a miniature eclipse where you look. It drags enemies in, blinds them and scorches them with every pulse before it collapses."),
+    A("Dying Star", "CORONA", 90, 2, 12, 0, 140, "BURN", "Rise into the sky and become the eclipse. A burning black sun sweeps the ground with corona flares, its pulses throw everyone back, then it explodes like a dying star.")]),
+  P("Pandora", "Chaos", "Mythic", "✺", "#ff4d7a", "The box that should never have been opened. Pandora never looks the same twice and curses everything it touches.",
+    ["Mischief", "Permanent Haste II."], [
+    A("Jinx Chain", "CHAIN", 9, 5, 7, 22, 4, "NAUSEA", "A crackling bolt of chaos that jumps between four enemies, scrambling their senses."),
+    A("Wild Tide", "WAVE", 11, 6, 3.5, 18, 1, "LEVITATE", "Release a wave of broken physics that flings enemies into the air."),
+    A("The Box Opens", "CATACLYSM", 90, 4, 10, 0, 90, "RANDOM", "Reality shatters. Chaotic strikes rain across a huge area, each carrying a random curse.")]),
+  P("Aeon", "Chrono", "Mythic", "⌛", "#ffc857", "Master of the second hand. Aeon freezes time, rewinds mistakes and strikes before you can blink.",
+    ["Borrowed Time", "Permanent Haste II."], [
+    A("Time Needle", "BEAM", 7, 5, 1.2, 26, 0, "SLOW", "Fire a needle of frozen time that pierces and slows everything in its path."),
+    A("Backtrack", "REWIND", 18, 5, 3.5, 0, 60, "SLOW", "Snap back to where you were 3 seconds ago, restoring the health you had then and damaging enemies you leave behind."),
+    A("Frozen Hour", "PRISON", 85, 1.6, 8, 20, 80, "ROOT", "Stop time in a large area. Enemies inside are frozen in place and torn apart by the stillness.")]),
+  P("Odinson", "Thor", "Mythic", "ᚦ", "#7ec8ff", "The son of Odin, thunderer of Asgard. His hammer flies out and always comes back, his leaps split the earth, and his storms rain hammers from the sky.",
+    ["Odin's Blood", "Thunder runs in your blood: permanent Strength I and Speed I."], [
+    A("Thunder Throw", "BOOMERANG", 8, 4.5, 2.5, 26, 0, "KNOCKUP", "Hurl Mjölnir where you look. It smashes through every enemy on its way out, then flies back to your hand and smashes them again, throwing them into the air."),
+    A("Bifrost Leap", "LEAP", 11, 6, 5.5, 20, 0, "BLIND", "Leap high into the storm and come down where you look with the force of a thunderclap, blinding everyone around you."),
+    A("Ragnarök", "RAIN", 80, 3.5, 7, 30, 80, "SLOW", "Call a storm of lightning-forged hammers down on the area you look at. For 4 seconds they slam into the ground, and every hammer hits everything near where it lands.")]),
+  P("Cipher", "Null", "Legendary", "∅", "#e8e8e8", "Not darkness, not light: the zero at the end of everything. Cipher deletes power and leaves only silence behind.",
+    ["Encrypted", "Permanent Resistance I."], [
+    A("Redact", "MARK", 13, 7, 0, 20, 30, "SILENCE", "Brand up to five enemies in front of you. A moment later their existence is set to zero, silencing their powers."),
+    A("White Noise", "WAVE", 9, 5, 3, 16, 1, "WEAKNESS", "Release a crescent of static that erases everything it passes through."),
+    A("Zero Field", "PRISON", 75, 1.8, 6, 22, 80, "SILENCE", "Collapse an area into a null field. Enemies inside are trapped, silenced and slowly deleted.")]),
+  P("Ashborn", "Phoenix", "Legendary", "❂", "#ff8a1a", "The firebird that cannot die. Ashborn dives from the sky and rises again from its own ashes.",
+    ["From the Ashes", "Once every 5 minutes, survive a killing blow and rise from the ashes."], [
+    A("Cinder Flight", "DASH", 7, 5, 2.5, 10, 0, "BURN", "Dash forward on wings of flame, burning everything you pass."),
+    A("Pyre Dive", "LEAP", 11, 6, 4, 18, 0, "BURN", "Spread your wings, soar into the sky and dive onto the spot you are looking at in a blast of fire."),
+    A("Ashen Sky", "CATACLYSM", 85, 3.5, 9, 0, 80, "BURN", "Soar above a burning sigil and rain phoenix fire across the area.")]),
+  P("Tengu", "Susanoo", "Legendary", "⚔", "#a9b8ff", "The winged mountain spirit and master of the blade, who taught swordsmen in the heart of the storm. Tengu cuts with the wind and calls thunder down from its shrine.",
+    ["Mountain Spirit", "Permanent Strength I."], [
+    A("Wing Slash", "CONE", 8, 5, 4, 8, 0, "WEAKNESS", "Swing the storm sword in a wide arc: a cone of cutting wind slashes everyone in front of you and leaves them weakened."),
+    A("Feather Fan", "TORNADO", 12, 1.5, 3.5, 18, 80, "SLOW", "Raise a cyclone that rolls forward along the ground for 4 seconds. It drags enemies in and batters them every half second, slowing them."),
+    A("Storm Torii", "TOTEM", 75, 3, 11, 26, 120, "SLOW", "Raise a storm shrine where you look. For 6 seconds it calls lightning down on the three closest enemies every half second.")]),
+  P("Seraph", "Light", "Epic", "✦", "#ffe98a", "Blinding radiance with six burning wings. Seraph strikes from afar and passes judgement on all beneath it.",
+    ["Halo", "Permanent night vision."], [
+    A("Dawnbreak", "BEAM", 7, 5, 1.2, 28, 0, "GLOW", "Fire a searing lance of light that reveals everything it pierces."),
+    A("Sanctuary", "WALL", 13, 5, 4.5, 4, 100, "BLIND", "Raise a wall of holy light in front of you for 5 seconds. Enemies who touch it are blinded and thrown back, and arrows bounce off it."),
+    A("Choir of Spears", "RAIN", 75, 3, 7, 28, 70, "GLOW", "Call down a storm of radiant spears from the heavens upon the target area.")]),
+  P("Nightfall", "Dark", "Epic", "☽", "#e0506a", "The crimson dark that hunts. Nightfall withers its prey and smothers the light around them.",
+    ["Dusk Stalker", "Permanent Haste I."], [
+    A("Crimson Sickle", "BOOMERANG", 9, 4.5, 2.2, 20, 0, "DARKNESS", "Hurl a blood-red crescent that cuts through every enemy on its way out, then curves back to your hand and cuts them again, smothering them in darkness."),
+    A("Night Leash", "TETHER", 14, 1.6, 3, 20, 60, "WITHER", "Chain the enemy you look at to yourself for 3 seconds. The chain withers them, and if they try to run it drags them back."),
+    A("Scarlet Moon", "TOTEM", 80, 3.2, 10, 22, 120, "WITHER", "Raise a blood moon over the battlefield. For 6 seconds it strikes the three closest enemies beneath it with crimson lightning every half second.")]),
+  P("Graviton", "Gravity", "Epic", "⊗", "#b57cff", "The one force nothing escapes. Graviton pulls, crushes and devours.",
+    ["Weightless", "You never take fall damage."], [
+    A("Crater Drop", "LEAP", 11, 6, 5.5, 16, 0, "PULL", "Leap into the air and come down with your weight multiplied, crushing the ground where you look and dragging everyone around into the crater."),
+    A("Gravity Snare", "TRAP", 13, 7, 4, 22, 300, "SLOW", "Plant a well of gravity where you look. It waits for 15 seconds, and when an enemy steps close it collapses, crushing and slowing everyone nearby and pulling them into the middle."),
+    A("Collapsar", "SINGULARITY", 80, 1.8, 7.5, 22, 100, "SLOW", "Create a black hole that devours everything around it before exploding.")]),
+  P("Grimoire", "Arcane", "Epic", "ᚨ", "#a07cff", "The raw language of magic, bound in one book. Grimoire writes runes into reality and detonates them.",
+    ["Quickcast", "All your cooldowns are 15% shorter."], [
+    A("Rune Darts", "ORB", 8, 3, 2.5, 28, 3, "GLOW", "Fire three homing arcane missiles in quick succession."),
+    A("Binding Glyph", "MARK", 13, 7, 0, 20, 30, "SILENCE", "Seal enemies with a rune that detonates and silences them."),
+    A("Final Chapter", "CATACLYSM", 85, 3.5, 9, 0, 80, "WEAKNESS", "Inscribe a vast ritual circle that bombards everything inside it.")]),
+  P("Wraith", "Shadow", "Rare", "◐", "#9c9cc0", "Swift and unseen. Wraith strikes from angles no one is watching.",
+    ["Unseen", "Permanent Speed I."], [
+    A("Hollow Twin", "DECOY", 9, 5.5, 3.5, 10, 40, "BLIND", "Melt into the shadows and turn invisible. A shadow double of you runs on ahead and bursts when an enemy reaches it or after 2 seconds, blinding everyone nearby."),
+    A("Veil Strike", "BLINK", 10, 5, 3, 15, 0, "WEAKNESS", "Vanish and reappear where you are looking, tearing into nearby enemies."),
+    A("Ghost Waltz", "AURA", 60, 2, 4.5, 0, 120, "BLIND", "Summon orbiting shadow blades that shred everything around you.")]),
+  P("Vampire", "Blood", "Rare", "✚", "#ff4060", "Every heartbeat is a weapon. Vampire steals life from its enemies to fuel its own.",
+    ["Lifedrinker", "Killing an enemy heals you for 2❤."], [
+    A("Bloodletting", "WAVE", 9, 5, 3, 15, 1, "LIFESTEAL", "Slash a crescent of blood forward, stealing life from everyone it cuts."),
+    A("Bite Mark", "MARK", 13, 6, 0, 18, 30, "LIFESTEAL", "Brand enemies in front of you; their blood bursts out and flows back to you."),
+    A("Bloodfeast", "SINGULARITY", 75, 1.6, 6.5, 22, 90, "LIFESTEAL", "Create a whirlpool of blood that drags enemies in and drains them.")]),
+  P("Geode", "Crystal", "Rare", "❖", "#e58cff", "Beauty sharp enough to kill. Geode grows spikes, cages and razor shards.",
+    ["Crystalline", "Permanent Resistance I."], [
+    A("Shard Trail", "ERUPTION", 11, 6, 1.8, 15, 1, "SLOW", "Crystal spikes burst from the ground in a line."),
+    A("Prism Wall", "WALL", 13, 4.5, 4, 4, 120, "WEAKNESS", "Grow a wall of living crystal in front of you for 6 seconds. Enemies who touch it are cut, weakened and thrown back, and arrows bounce off it."),
+    A("Amethyst Tomb", "PRISON", 70, 1.7, 6, 20, 80, "ROOT", "Encase an area in living crystal, trapping and grinding down enemies inside.")]),
+  P("Ember", "Inferno", "Common", "♨", "#ff7a2e", "Living wildfire. Ember sets the world ablaze and leaves nothing but ash.",
+    ["Kindled", "Permanent fire resistance."], [
+    A("Scorch Beam", "BEAM", 7, 5, 1.2, 24, 0, "BURN", "Fire a lance of white-hot flame that ignites everything it pierces."),
+    A("Firebreath", "RAY", 12, 1.1, 1.4, 10, 50, "BURN", "Breathe a roaring stream of fire for 2.5 seconds. It follows your aim and burns everything in front of you."),
+    A("Magma Rain", "RAIN", 75, 3, 7, 26, 70, "BURN", "Rain molten meteors upon the target area.")]),
+  P("Glacier", "Frost", "Common", "❄", "#a8e6ff", "The bite of eternal winter. Glacier slows, freezes and shatters.",
+    ["Frozen Hide", "Permanent Resistance I."], [
+    A("Hailstone", "ORB", 8, 6, 3, 28, 1, "FREEZE", "Hurl a spinning shard of ice that shatters into a freezing burst."),
+    A("Cold Snap", "NOVA", 12, 5, 5, 0, 0, "FREEZE", "Blast freezing air outward, frostbiting all nearby enemies."),
+    A("Deep Freeze", "PRISON", 70, 1.6, 6, 20, 80, "FREEZE", "Freeze an entire area solid. Enemies inside are locked in place and slowly shattered.")]),
+  P("Tremor", "Terra", "Common", "▲", "#c2a27a", "The strength of the mountains. Tremor shakes the earth and buries its foes in stone.",
+    ["Stoneskin", "Permanent Resistance I."], [
+    A("Stone Bulwark", "WALL", 14, 4, 4, 4, 100, "SLOW", "Raise a wall of stone light in front of you for 5 seconds. Enemies who touch it are slowed and thrown back, and arrows bounce off it."),
+    A("Groundbreaker", "LEAP", 12, 6, 5, 14, 0, "KNOCKUP", "Leap high into the air and slam into the ground where you look, launching everyone around you skyward."),
+    A("Titan Pillar", "TOTEM", 65, 3, 9, 20, 120, "SLOW", "Raise a towering monolith where you look. For 6 seconds it hurls stone at the three closest enemies every half second.")]),
+  P("Zephyr", "Gale", "Common", "༄", "#bff5e4", "The untamed sky. Zephyr is the fastest power alive and scatters enemies like leaves.",
+    ["Windrunner", "Permanent Speed II."], [
+    A("Slipstream", "DASH", 6, 4, 2.5, 10, 0, "KNOCKUP", "Ride a cyclone forward, flinging enemies into the air."),
+    A("Air Razor", "BOOMERANG", 8, 4, 2.2, 16, 0, "KNOCKUP", "Throw a spinning blade of wind. It slices every enemy on its way out, then whirls back to you and slices them again, flinging them into the air."),
+    A("Hurricane", "AURA", 60, 2, 5, 0, 120, "LEVITATE", "Wrap yourself in a raging cyclone of wind blades.")])
+];
+const COMMANDS = [
+  ["/powers", "Open your power menu: abilities, cooldowns, lock status"],
+  ["/power list", "Every power in chat, only you see it. Hover for details"],
+  ["/power info", "Your power's card in chat"],
+  ["/power keybinds", "See the key for each ability and change it"],
+  ["/power trust <name>", "Your abilities never hurt that player"],
+  ["/power hud", "Turn the bar above your hotbar on or off"],
+  ["/power cast 1", "Cast an ability by command (1, 2 or 3, Erebus up to 5)"],
+  ["/power roll", "Roll a power if you don't have one yet"],
+  ["/power recipe", "See how to craft the Reverse Card"]
+];
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const byR = {};
+RAR.forEach(r => { byR[r.id] = POWERS.filter(p => p.rarity === r.id); });
+const share = RAR[5].chance / 100;
+const normal = RAR.reduce((t, r) => t + (r.w ? r.w * byR[r.id].length : 0), 0);
+RAR.forEach(r => { r.p = r.chance != null ? share : (1 - share) * r.w * byR[r.id].length / normal; });
+const maxP = Math.max(...RAR.map(r => r.p));
+const pct = x => { const v = x * 100; return (v < 0.1 ? v.toFixed(2) : v.toFixed(1)) + "%"; };
+const rarOf = p => RAR.find(r => r.id === p.rarity);
+const perPower = p => rarOf(p).p / byR[p.rarity].length;
+
+// ---------------------------------------------------------------- the ladder
+const ladder = document.getElementById("ladder");
+ladder.innerHTML = '<span class="soul" id="soul" aria-hidden="true"></span>' + RAR.map((r, i) => {
+  const n = byR[r.id].length;
+  const sub = n === 1 ? "only " + byR[r.id][0].name : n + " powers, " + pct(r.p / n) + " each";
+  return `<div class="rung" role="listitem" data-i="${i}" style="--c:${r.color}"><span class="rname"><span class="stars">${"★".repeat(r.stars)}</span>${esc(r.id)}</span><span class="track"><i style="width:${(r.p / maxP * 100).toFixed(2)}%"></i></span><span class="pct">${pct(r.p)}</span><span class="rsub">${sub}</span><span class="rhits"></span></div>`;
+}).reverse().join("");
+const rungs = RAR.map((r, i) => ladder.querySelector(`.rung[data-i="${i}"]`));
+const soul = document.getElementById("soul");
+let cur = 0;
+const moveSoul = i => { const el = rungs[i]; soul.style.top = (el.offsetTop + el.offsetHeight / 2 - 8) + "px"; };
+const light = upTo => rungs.forEach((el, i) => el.classList.toggle("lit", i <= upTo));
+const ladderObserver = new ResizeObserver(() => moveSoul(cur));
+ladderObserver.observe(ladder);
+
+// ---------------------------------------------------------------- rolling
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(res => setTimeout(res, reduce ? 0 : ms));
+const hits = RAR.map(() => 0);
+let rolls = 0;
+let busy = false;
+const tally = document.getElementById("tally");
+const result = document.getElementById("result");
+const rollBtn = document.getElementById("roll");
+const manyBtn = document.getElementById("roll100");
+function pickRarity() {
+  if (Math.random() < share) return 5;
+  let x = Math.random() * (1 - share);
+  for (let i = 0; i < 5; i++) { x -= RAR[i].p; if (x < 0) return i; }
+  return 0;
+}
+const pickPower = i => { const list = byR[RAR[i].id]; return list[Math.floor(Math.random() * list.length)]; };
+function record(i) {
+  hits[i]++;
+  rolls++;
+  rungs.forEach((el, k) => { el.querySelector(".rhits").textContent = hits[k] ? "rolled " + hits[k] + "×" : ""; });
+  tally.textContent = rolls + (rolls === 1 ? " roll" : " rolls") + " so far, and ??? came up " + hits[5] + (hits[5] === 1 ? " time." : " times.");
+}
+function showResult(p, label) {
+  const r = rarOf(p), five = p.abilities.length === 5, keys = five ? KEYS5 : KEYS3, last = p.abilities.length - 1;
+  result.classList.remove("climbing");
+  result.style.setProperty("--c", p.color);
+  result.style.setProperty("--r", r.color);
+  result.innerHTML = `<p class="res-label">${esc(label)}</p>
+    <div class="thead"><span class="sigil" aria-hidden="true">${p.glyph}</span><div><h3 class="tname">${esc(p.name)}</h3><p class="rar">${"★".repeat(r.stars)} ${esc(p.rarity)}<span>${pct(perPower(p))} a roll</span></p></div></div>
+    <p class="lore">${esc(p.lore)}</p>
+    <ul class="tlist">${p.abilities.map((a, i) => `<li class="${i === last ? "ult" : ""}"><b>${i === last ? "✦ " : ""}${esc(a.name)}</b><span class="combo">${keys[i]}</span></li>`).join("")}</ul>
+    <p class="passive"><b>Passive: ${esc(p.passive[0])}.</b> ${esc(p.passive[1])}</p>
+    <a class="more" href="#power-${slug(p.name)}" data-jump="${slug(p.name)}">See every number on its card</a>`;
+}
+async function awaken() {
+  if (busy) return;
+  busy = true;
+  rollBtn.disabled = manyBtn.disabled = true;
+  const target = pickRarity(), power = pickPower(target);
+  cur = 0;
+  light(0);
+  moveSoul(0);
+  result.classList.add("climbing");
+  result.querySelector(".res-label").textContent = "Your soul is climbing…";
+  for (let i = 1; i <= target; i++) {
+    await wait(300 + i * 120);
+    cur = i;
+    light(i);
+    moveSoul(i);
+  }
+  if (target < 5 && !reduce && Math.random() < 0.6) {
+    // like the real roll, it sometimes charges one rung too far and fizzles
+    const next = rungs[target + 1];
+    await wait(260);
+    next.classList.add("tease");
+    result.querySelector(".res-label").textContent = "…so close";
+    await wait(900);
+    next.classList.remove("tease");
+  }
+  await wait(250);
+  record(target);
+  showResult(power, "You awakened");
+  busy = false;
+  rollBtn.disabled = manyBtn.disabled = false;
+}
+function rollMany(n) {
+  if (busy) return;
+  let i = 0, p = null;
+  for (let k = 0; k < n; k++) { i = pickRarity(); p = pickPower(i); record(i); }
+  cur = i;
+  light(i);
+  moveSoul(i);
+  showResult(p, "The last of your " + n + " rolls");
+}
+rollBtn.addEventListener("click", awaken);
+manyBtn.addEventListener("click", () => rollMany(100));
+
+// ---------------------------------------------------------------- the codex
+function card(p) {
+  const r = rarOf(p), five = p.abilities.length === 5, keys = five ? KEYS5 : KEYS3;
+  const slots = five ? SLOT5 : SLOT3, locks = five ? LOCK5 : LOCK3, last = p.abilities.length - 1;
+  const abs = p.abilities.map((a, i) => {
+    const ult = i === last, hit = hitOf(p, ult);
+    const shown = Object.assign({}, a, { dmgH: damageOf(a, hit, ult), finH: FINALE.has(a.type) ? hearts(0.5 * hit) : 0 });
+    const size = a.type === "WALL" ? `${a.radius * 2} blocks wide`
+      : a.type === "CONE" ? `${a.radius * 2} blocks wide at the end`
+      : a.radius >= 1 && !["CHAIN", "BEAM", "RAY"].includes(a.type) ? `${a.radius}-block radius` : "";
+    const stats = [
+      `<li class="dmg">${esc(damageText(shown))}</li>`,
+      `<li class="cd">${cooldownOf(a, ult)}s cooldown</li>`,
+      a.range > 0 ? `<li>${a.range} blocks away</li>` : "",
+      size ? `<li>${size}</li>` : "",
+      a.status !== "NONE" ? `<li class="fx">${esc(EFFECT[a.status])}</li>` : "",
+      i > 0 ? `<li class="lk">${locks[i]}</li>` : ""
+    ].join("");
+    return `<div class="ab${ult ? " ult" : ""}"><div class="ab-top"><div><h4>${ult ? "✦ " : ""}${esc(a.name)}</h4><span class="type">${slots[i]}, ${TYPE[a.type]}</span></div><span class="combo">${keys[i]}</span></div><p>${esc(a.desc)}</p><p class="how">${howText(Object.assign({}, a, { ult, five }))}</p><ul class="stats">${stats}</ul></div>`;
+  }).join("");
+  const text = [p.name, p.old, p.passive[0]].concat(p.abilities.map(a => a.name)).join(" ").toLowerCase();
+  return `<article class="tip card${five ? " five" : ""}" id="power-${slug(p.name)}" data-rarity="${esc(p.rarity)}" data-text="${esc(text)}" style="--c:${p.color};--r:${r.color}">
+    <div class="thead"><span class="sigil" aria-hidden="true">${p.glyph}</span><div><h3 class="tname">${esc(p.name)}</h3><p class="rar">${"★".repeat(r.stars)} ${esc(p.rarity)}<span>${pct(perPower(p))} a roll</span></p></div></div>
+    <p class="lore">${esc(p.lore)}</p>
+    <p class="passive"><b>Passive: ${esc(p.passive[0])}.</b> ${esc(p.passive[1])}</p>
+    <div class="abs">${abs}</div></article>`;
+}
+const cardsEl = document.getElementById("cards");
+cardsEl.innerHTML = POWERS.map(card).join("");
+const cardEls = [...cardsEl.querySelectorAll(".card")];
+const chips = document.getElementById("chips");
+const ORDER = ["all"].concat(RAR.map(r => r.id).reverse());
+chips.innerHTML = ORDER.map(id => {
+  const r = RAR.find(x => x.id === id);
+  return `<button class="chip" type="button" data-r="${esc(id)}" aria-pressed="${id === "all"}"${r ? ` style="--c:${r.color}"` : ""}>${id === "all" ? "All" : esc(id)}</button>`;
+}).join("");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+const empty = document.getElementById("empty");
+let filter = "all";
+function apply() {
+  const q = search.value.trim().toLowerCase();
+  let n = 0;
+  cardEls.forEach(el => {
+    const ok = (filter === "all" || el.dataset.rarity === filter) && (!q || el.dataset.text.includes(q));
+    el.hidden = !ok;
+    if (ok) n++;
+  });
+  empty.hidden = n > 0;
+  count.textContent = n + " of " + POWERS.length;
+}
+function setFilter(id) {
+  filter = id;
+  chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === id)));
+  apply();
+}
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setFilter(b.dataset.r); });
+search.addEventListener("input", apply);
+apply();
+document.getElementById("names").innerHTML = POWERS.slice().sort((a, b) => a.old.localeCompare(b.old))
+  .map(p => `<li><span>${esc(p.old)}</span><b>${esc(p.name)}</b></li>`).join("");
+
+// "See every number on its card": show it even when a filter or search hides it, then light it up
+result.addEventListener("click", e => {
+  const a = e.target.closest("[data-jump]");
+  if (!a) return;
+  const el = document.getElementById("power-" + a.dataset.jump);
+  if (!el) return;
+  e.preventDefault();
+  if (el.hidden) { search.value = ""; setFilter("all"); }
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  el.classList.remove("flash");
+  void el.offsetWidth;
+  el.classList.add("flash");
+});
+
+// ---------------------------------------------------------------- commands
+const cmds = document.getElementById("cmds");
+cmds.innerHTML = COMMANDS.map(([c, d]) => `<div class="cmd"><code>${esc(c)}</code><span>${esc(d)}</span><button class="copy" type="button" data-copy="${esc(c)}">Copy</button></div>`).join("");
+cmds.addEventListener("click", async e => {
+  const b = e.target.closest(".copy");
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+  catch (err) { b.textContent = "Select it"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 1600);
+});
+
+// ---------------------------------------------------------------- the first view: an example roll that reached Mythic
+const example = POWERS.find(p => p.name === "Starfall");
+cur = 4;
+light(4);
+showResult(example, "Example roll. Press Awaken to roll your own.");
+requestAnimationFrame(() => moveSoul(cur));
+}
+</script>
+</body>
+</html>
